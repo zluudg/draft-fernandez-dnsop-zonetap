@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-22T05:11:04.364164+00:00",
+  "timestamp": "2026-12-24T04:34:59.867771+00:00",
   "repo": "zluudg/draft-fernandez-dnsop-zonetap",
   "labels": [
     {
@@ -109,6 +109,32 @@
       "mergeCommit": {
         "oid": "39124e6a2fb2c34358bb4717952b555dfae63a33"
       },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 3,
+      "id": "PR_kwDOViuaQM8AAAABZggf_A",
+      "title": "Initial editorial pass: abstract, references, clarity, dns: URI fixes",
+      "url": "https://github.com/zluudg/draft-fernandez-dnsop-zonetap/pull/3",
+      "state": "OPEN",
+      "author": "wkumari",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Hi Leon,\n\nAn initial editorial pass. Questions and suggestions for you are left inline as `<!-- WK: ... -->` comments in the source.\n\n**Additions**\n- Drafted an Abstract.\n- Filled in obvious references: CZDS, SAC025 (fast-flux), RFC 3986, 4501, 5936, 1995, 9110, 6838, 9499, 9525, 9103. Remaining TODO-refs (CZDS update-frequency research, JSON Schema, domain-flux) left as-is.\n\n**Technical fixes**\n- `dns:` URI examples now follow RFC 4501 syntax (server in the authority part, zone as the name), e.g. `dns://zonetap2.example:20000/example?TYPE=AXFR`.\n- Default port corrected to 53 (853 is XoT, RFC 9103) \u2014 see inline comment on signalling XoT.\n- `http` scheme row no longer says \"HTTPS\"; TLSA example hostnames made consistent; removed duplicated \"TLSA TLSA\".\n- \"MUST exist at the apex\" \u2192 \"MUST only be published at the apex\" (please confirm intent).\n- IANA section formatted as a table (lines would otherwise render as one paragraph).\n\n**Editorial**\n- Introduction restructured with CZDS limitations as a list; tightened Discovery and Registries sections.\n- Definitions converted to definition lists; typo fixes; \"MIME type\" \u2192 \"media type\"; \"Central\" \u2192 \"Centralized\" Zone Data Service.\n\n**Open questions (inline comments)**\n- Should the Zone Transparency Service definition be narrowed to DNS zone data (registrar/registrant changes are registration data)?\n- Wire format: is FORMAT numeric or a string?\n- `;` in RFC 4501 query strings vs. zone-file comments \u2014 needs a quoting rule.\n- Meaning of SIGNED for unsigned zones; DNSSEC/ZONEMD for data authentication.\n- Missing privacy / enumeration, open-AXFR abuse, and forged-ZONETAP considerations.\n\nNote: I couldn't build locally because this is a new machine and I'm still fightin' with Ruby and Kramdown-RFC, so please check the CI render.\n\n",
+      "createdAt": "2026-12-23T16:19:05Z",
+      "updatedAt": "2026-12-23T17:40:26Z",
+      "baseRepository": "zluudg/draft-fernandez-dnsop-zonetap",
+      "baseRefName": "main",
+      "baseRefOid": "39124e6a2fb2c34358bb4717952b555dfae63a33",
+      "headRepository": "wkumari/draft-fernandez-dnsop-zonetap",
+      "headRefName": "wk-initial-review",
+      "headRefOid": "00fbcb1dc2d7d1be1ec16f44466d88554990f799",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
       "comments": [],
       "reviews": []
     }
