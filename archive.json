@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-27T03:53:50.832586+00:00",
+  "timestamp": "2026-12-29T05:37:27.334582+00:00",
   "repo": "zluudg/draft-fernandez-dnsop-zonetap",
   "labels": [
     {
@@ -124,7 +124,7 @@
       "labels": [],
       "body": "Hi Leon,\n\nAn initial editorial pass. Questions and suggestions for you are left inline as `<!-- WK: ... -->` comments in the source.\n\n**Additions**\n- Drafted an Abstract.\n- Filled in obvious references: CZDS, SAC025 (fast-flux), RFC 3986, 4501, 5936, 1995, 9110, 6838, 9499, 9525, 9103. Remaining TODO-refs (CZDS update-frequency research, JSON Schema, domain-flux) left as-is.\n\n**Technical fixes**\n- `dns:` URI examples now follow RFC 4501 syntax (server in the authority part, zone as the name), e.g. `dns://zonetap2.example:20000/example?TYPE=AXFR`.\n- Default port corrected to 53 (853 is XoT, RFC 9103) \u2014 see inline comment on signalling XoT.\n- `http` scheme row no longer says \"HTTPS\"; TLSA example hostnames made consistent; removed duplicated \"TLSA TLSA\".\n- \"MUST exist at the apex\" \u2192 \"MUST only be published at the apex\" (please confirm intent).\n- IANA section formatted as a table (lines would otherwise render as one paragraph).\n\n**Editorial**\n- Introduction restructured with CZDS limitations as a list; tightened Discovery and Registries sections.\n- Definitions converted to definition lists; typo fixes; \"MIME type\" \u2192 \"media type\"; \"Central\" \u2192 \"Centralized\" Zone Data Service.\n\n**Open questions (inline comments)**\n- Should the Zone Transparency Service definition be narrowed to DNS zone data (registrar/registrant changes are registration data)?\n- Wire format: is FORMAT numeric or a string?\n- `;` in RFC 4501 query strings vs. zone-file comments \u2014 needs a quoting rule.\n- Meaning of SIGNED for unsigned zones; DNSSEC/ZONEMD for data authentication.\n- Missing privacy / enumeration, open-AXFR abuse, and forged-ZONETAP considerations.\n\nNote: I couldn't build locally because this is a new machine and I'm still fightin' with Ruby and Kramdown-RFC, so please check the CI render.\n\n",
       "createdAt": "2026-12-23T16:19:05Z",
-      "updatedAt": "2026-12-23T17:40:26Z",
+      "updatedAt": "2026-12-29T00:01:27Z",
       "baseRepository": "zluudg/draft-fernandez-dnsop-zonetap",
       "baseRefName": "main",
       "baseRefOid": "39124e6a2fb2c34358bb4717952b555dfae63a33",
@@ -136,7 +136,201 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOViuaQM8AAAABhagQcA",
+          "commit": {
+            "abbreviatedOid": "00fbcb1"
+          },
+          "author": "zluudg",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T22:30:21Z",
+          "updatedAt": "2026-12-28T22:30:21Z",
+          "comments": [
+            {
+              "originalPosition": 93,
+              "body": "I would like to include registrar transfers and registrant changes in the definition of a zone transparency service, but maybe I should be clearer about where one can expect to find such data.\n\nFor example, if you query for `somedomain.example ZONETAP` you would find something like:\n\n```\nsomedomain.example.  86400  IN  ZONETAP  dns://zonetap.somedomain.example/somedomain.example?TYPE=IXFR  SIGNED\n```\n\nThis would give you the DNS zone data of `somedomain.example`. If you want more info on that zone, you go to the parent and query for `example ZONETAP` and get:\n\n```\nexample.  86400  IN  ZONETAP  dns://zonetap.example/example?TYPE=AXFR  UNSIGNED\nexample.  86400  IN  ZONETAP  https://zonetap.example/transfers  https://schemas.example/transfers.json\nexample.  86400  IN  ZONETAP  https://zonetap.example/owner-changes  https://schemas.example/owner-changes.json\n```\n\nThere you can find data and data models shared by the `example` registry about, for instance, which children has had a registrar transfer or owner change recently.\n\nFor me, this way makes the most sense. Another way could be to find owner change data or registrar transfer data on a transparency service announced at the child apex, `somedomain.example`. But how would that work in practice? If `somedomain.example` is transferred from Registrar A to Registrar B, who is in charge of adding that data to the corresponding transparency service? Registrar A? B? The registrant? In my head, this becomes messy. Better to expect the registry to publish this data since they already have the \"bird's eye\" view of these things.\n\nIs it worth refining the above and putting it in the draft? Or should I narrow the definition instead? Personally, I prefer a broad definition of a transparency service, but maybe it makes things too fuzzy?",
+              "createdAt": "2026-12-28T22:30:21Z",
+              "updatedAt": "2026-12-28T22:30:21Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOViuaQM8AAAABhajypg",
+          "commit": {
+            "abbreviatedOid": "00fbcb1"
+          },
+          "author": "zluudg",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T22:37:14Z",
+          "updatedAt": "2026-12-28T22:37:14Z",
+          "comments": [
+            {
+              "originalPosition": 136,
+              "body": "You are correct, my original formulation is easy to misinterpret. Of course we should not require every zone to publish a ZONETAP (yet). Let's use your formulation instead.",
+              "createdAt": "2026-12-28T22:37:14Z",
+              "updatedAt": "2026-12-28T22:37:14Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOViuaQM8AAAABhaoCQQ",
+          "commit": {
+            "abbreviatedOid": "00fbcb1"
+          },
+          "author": "zluudg",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T22:45:13Z",
+          "updatedAt": "2026-12-28T22:45:13Z",
+          "comments": [
+            {
+              "originalPosition": 154,
+              "body": "Yeah, I did not notice this at the time of writing but when I read it now i realized that I'm implying both a simple integer encoding and a character string encoding at the same time. I think we should go with two character string fields for simplicity. Will the URL length limits be a limitation in practice? I don't think so but I could be wrong of course...",
+              "createdAt": "2026-12-28T22:45:13Z",
+              "updatedAt": "2026-12-28T22:45:13Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOViuaQM8AAAABhasBZA",
+          "commit": {
+            "abbreviatedOid": "00fbcb1"
+          },
+          "author": "zluudg",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T22:52:37Z",
+          "updatedAt": "2026-12-28T22:52:37Z",
+          "comments": [
+            {
+              "originalPosition": 196,
+              "body": "Good point. My initial reaction was that we should register a new URI scheme for XoT. I do not have any such experience, though. Could it be worth the effort?",
+              "createdAt": "2026-12-28T22:52:37Z",
+              "updatedAt": "2026-12-28T22:52:37Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOViuaQM8AAAABhasuOw",
+          "commit": {
+            "abbreviatedOid": "00fbcb1"
+          },
+          "author": "zluudg",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T22:54:02Z",
+          "updatedAt": "2026-12-28T22:54:02Z",
+          "comments": [
+            {
+              "originalPosition": 239,
+              "body": "Agree.",
+              "createdAt": "2026-12-28T22:54:02Z",
+              "updatedAt": "2026-12-28T22:54:02Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOViuaQM8AAAABhbDHkQ",
+          "commit": {
+            "abbreviatedOid": "00fbcb1"
+          },
+          "author": "zluudg",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T23:39:40Z",
+          "updatedAt": "2026-12-28T23:39:40Z",
+          "comments": [
+            {
+              "originalPosition": 287,
+              "body": "Ah, tricky. Perhaps similar wording as from the semicolon-heavy RFC 8659 Section 4.1.1 can be used?\n\n> expressed as either (1) a contiguous set of characters without interior spaces or (2) a quoted string",
+              "createdAt": "2026-12-28T23:39:40Z",
+              "updatedAt": "2026-12-28T23:39:40Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOViuaQM8AAAABhbJhLg",
+          "commit": {
+            "abbreviatedOid": "00fbcb1"
+          },
+          "author": "zluudg",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T23:53:32Z",
+          "updatedAt": "2026-12-28T23:53:32Z",
+          "comments": [
+            {
+              "originalPosition": 383,
+              "body": "You are right, we should mention DNSSEC here.\n\nBut there probably even more to be said. For instance, even for a signed zone, the operator might want to provide an unsigned version for its transparency service to preserve bandwidth.\n\nI also have some unfinished thoughts about introducing a new ZONEMD scheme that would essentially be a hash of the unsigned zone. That way, you could fetch the unsigned zone over a transparency service and then verify the contents against a DNSSEC-signed ZONEMD record. But I'm not sure this is a good idea... Obviously, feedback from one of the ZONEMD authors would be greatly appreciated here, if you had time. But maybe a new ZONEMD scheme would require its own draft...",
+              "createdAt": "2026-12-28T23:53:32Z",
+              "updatedAt": "2026-12-28T23:53:32Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOViuaQM8AAAABhbK11A",
+          "commit": {
+            "abbreviatedOid": "00fbcb1"
+          },
+          "author": "zluudg",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T23:56:06Z",
+          "updatedAt": "2026-12-28T23:56:06Z",
+          "comments": [
+            {
+              "originalPosition": 402,
+              "body": "Is it possible for open AXFR/IXFR to be an amplification vector? How? This is not something I've heard people worry about.",
+              "createdAt": "2026-12-28T23:56:06Z",
+              "updatedAt": "2026-12-28T23:56:06Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOViuaQM8AAAABhbLXTw",
+          "commit": {
+            "abbreviatedOid": "00fbcb1"
+          },
+          "author": "zluudg",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T23:57:19Z",
+          "updatedAt": "2026-12-28T23:57:19Z",
+          "comments": [
+            {
+              "originalPosition": 403,
+              "body": "check",
+              "createdAt": "2026-12-28T23:57:19Z",
+              "updatedAt": "2026-12-28T23:57:19Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOViuaQM8AAAABhbNRgw",
+          "commit": {
+            "abbreviatedOid": "00fbcb1"
+          },
+          "author": "zluudg",
+          "authorAssociation": "OWNER",
+          "state": "COMMENTED",
+          "body": "Very good review! Thanks a lot! I had some comments in response but I think most of it should be straightforward to work out.\n\nCurrently moving a bit slow because of the holiday times but I intend to deal with all your comments eventually. I found them very helpful towards improving the document.",
+          "createdAt": "2026-12-29T00:01:27Z",
+          "updatedAt": "2026-12-29T00:01:27Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
